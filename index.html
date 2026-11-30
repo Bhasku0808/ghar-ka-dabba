@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="hi-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ghar Ka Dabba | Online Tiffin Service</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f8f5;--surface:#ffffff;--ink:#1f1b16;--muted:#5d574e;--line:#dcdfd8;
+  --steel:#c9ced3;--turmeric:#e8a317;--chili:#b8321f;--leaf:#2f6b3a;--onaccent:#1f1b16;
+  --head:'Baloo 2','Trebuchet MS',system-ui,sans-serif;--body:'Hind',system-ui,-apple-system,'Segoe UI',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#171613;--surface:#22201c;--ink:#f3efe6;--muted:#b5ada0;--line:#39362f;--steel:#8a9097;--turmeric:#f0b53a;--chili:#e5604b;--leaf:#6fbf80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171613;--surface:#22201c;--ink:#f3efe6;--muted:#b5ada0;--line:#39362f;--steel:#8a9097;--turmeric:#f0b53a;--chili:#e5604b;--leaf:#6fbf80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.6}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .5em;font-weight:800}
+h1{font-size:clamp(2.2rem,7vw,3.6rem)}h2{font-size:clamp(1.7rem,4.5vw,2.3rem)}h3{font-size:1.25rem;font-weight:700}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--turmeric);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0}
+.logo{font-family:var(--head);font-weight:800;font-size:1.4rem;text-decoration:none}
+.btn{display:inline-block;background:var(--turmeric);color:var(--onaccent);font:700 1rem var(--head);padding:12px 22px;border:0;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;border:2px solid var(--ink);color:var(--ink)}
+.hero{display:grid;gap:32px;align-items:center;padding:36px 0 56px;border-top:0}
+@media(min-width:760px){.hero{grid-template-columns:1.2fr .8fr}}
+.hero p{font-size:1.15rem;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.dabba{width:100%;max-width:260px;justify-self:center}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;margin:20px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.98rem}
+.facts li::before{content:"✓ ";color:var(--leaf);font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:20px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{position:relative;padding-left:52px}
+.steps b{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-family:var(--head)}
+.steps h3{margin-bottom:.2em}.steps p{color:var(--muted);margin:0}
+.scroll{overflow-x:auto;max-width:100%;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--head);font-size:1.05rem;background:color-mix(in srgb,var(--steel) 22%,transparent)}
+tr:last-child td{border-bottom:0}td:first-child{font-weight:600;white-space:nowrap}
+.note{color:var(--muted);font-size:.95rem;margin-top:12px}
+.plans{display:grid;gap:16px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.plan.best{border:2px solid var(--turmeric)}
+.price{font-family:var(--head);font-size:2rem;font-weight:800}.price small{font-size:1rem;font-weight:500;color:var(--muted)}
+.plan ul{margin:6px 0 14px;padding-left:20px;color:var(--muted)}
+.plan .btn{margin-top:auto;text-align:center}
+.badge{align-self:flex-start;background:var(--turmeric);color:var(--onaccent);font:700 .85rem var(--head);padding:2px 12px;border-radius:999px}
+form{display:grid;gap:16px;max-width:620px}
+label{display:grid;gap:6px;font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--steel);border-radius:10px;padding:12px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.two{display:grid;gap:16px}@media(min-width:560px){.two{grid-template-columns:1fr 1fr}}
+#msg{min-height:1.4em;color:var(--chili);font-weight:600;margin:0}
+.total{font-family:var(--head);font-size:1.3rem}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">Ghar Ka Dabba</a>
+  <a class="btn" href="#order">Tiffin order karein</a>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Ghar jaisa khana, time par, aapke darwaze tak.</h1>
+    <p>Rozana taaza bana hua dal, sabzi, roti aur chawal. Kam tel, kam masala, saaf-suthri rasoi. Office, hostel ya ghar, jahan bolo wahan pahunchega.</p>
+    <div class="cta-row">
+      <a class="btn" href="#order">Abhi order karein</a>
+      <a class="btn alt" href="#menu">Is hafte ka menu</a>
+    </div>
+    <ul class="facts">
+      <li>100% shakahari</li>
+      <li>Roz subah taaza bana</li>
+      <li>Ek din ka trial uplabdh</li>
+    </ul>
+  </div>
+  <svg class="dabba" viewBox="0 0 200 260" role="img" aria-label="Steel ka tiffin dabba">
+    <path d="M70 28c0-14 60-14 60 0" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>
+    <rect x="40" y="28" width="120" height="14" rx="7" fill="var(--ink)"/>
+    <rect x="30" y="46" width="140" height="56" rx="14" fill="var(--steel)"/>
+    <rect x="30" y="106" width="140" height="56" rx="14" fill="var(--turmeric)"/>
+    <rect x="30" y="166" width="140" height="56" rx="14" fill="var(--steel)"/>
+    <rect x="46" y="54" width="108" height="8" rx="4" fill="#fff" opacity=".55"/>
+    <rect x="46" y="114" width="108" height="8" rx="4" fill="#fff" opacity=".45"/>
+    <rect x="46" y="174" width="108" height="8" rx="4" fill="#fff" opacity=".55"/>
+    <rect x="22" y="40" width="10" height="188" rx="5" fill="var(--ink)"/>
+    <rect x="168" y="40" width="10" height="188" rx="5" fill="var(--ink)"/>
+    <circle cx="100" cy="244" r="6" fill="var(--chili)"/>
+  </svg>
+</div>
+
+<section id="how">
+  <h2>Order karna bahut aasaan hai</h2>
+  <ol class="steps">
+    <li><b>1</b><h3>Plan chuno</h3><p>Ek din ka trial, hafte ka ya mahine ka plan, jo aapko theek lage.</p></li>
+    <li><b>2</b><h3>Details bharo</h3><p>Naam, pata aur khane ka time likho. Order seedha hamare WhatsApp par aata hai.</p></li>
+    <li><b>3</b><h3>Garma-garam tiffin pao</h3><p>Tay samay par dabba aapke darwaze par. Paisa delivery par ya UPI se.</p></li>
+  </ol>
+</section>
+
+<section id="menu">
+  <h2>Is hafte ka menu</h2>
+  <p>Har thali me dal, sabzi, 4 roti, chawal aur salad. Menu har hafte badalta hai.</p>
+  <div class="scroll">
+    <table>
+      <thead><tr><th>Din</th><th>Dal / Kadhi</th><th>Sabzi</th><th>Chawal</th><th>Saath me</th></tr></thead>
+      <tbody>
+        <tr><td>Somvar</td><td>Dal tadka</td><td>Aloo gobhi</td><td>Jeera rice</td><td>Salad</td></tr>
+        <tr><td>Mangalvar</td><td>Rajma</td><td>Bhindi fry</td><td>Steamed rice</td><td>Raita</td></tr>
+        <tr><td>Budhvar</td><td>Kadhi pakora</td><td>Mix veg</td><td>Pulao</td><td>Papad</td></tr>
+        <tr><td>Guruvar</td><td>Chole</td><td>Lauki sabzi</td><td>Steamed rice</td><td>Salad</td></tr>
+        <tr><td>Shukravar</td><td>Dal makhani</td><td>Paneer sabzi</td><td>Jeera rice</td><td>Meetha</td></tr>
+        <tr><td>Shanivar</td><td>Dal fry</td><td>Veg biryani</td><td>Biryani</td><td>Raita, papad</td></tr>
+        <tr><td>Ravivar</td><td colspan="4">Sunday special thali: paneer butter masala, dal, roti, jeera rice, gulab jamun</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">Jain ya kam teekhe khane ke liye order me likh dein.</p>
+</section>
+
+<section id="plans">
+  <h2>Plan aur daam</h2>
+  <p>Daam ek time ke khane ke hain. Din aur raat dono ke liye order karne par form me “Dono time” chuno.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3>Ek din ka trial</h3>
+      <div class="price">₹90 <small>/ tiffin</small></div>
+      <ul><li>Pehle swaad chakh ke dekho</li><li>Koi advance nahi</li></ul>
+      <a class="btn alt" href="#order" data-plan="trial">Yeh plan chuno</a>
+    </div>
+    <div class="plan best">
+      <span class="badge">Sabse zyada pasand</span>
+      <h3>Hafta (6 din)</h3>
+      <div class="price">₹499 <small>/ hafta</small></div>
+      <ul><li>Somvar se Shanivar</li><li>Ek tiffin ₹83 me</li></ul>
+      <a class="btn" href="#order" data-plan="weekly">Yeh plan chuno</a>
+    </div>
+    <div class="plan">
+      <h3>Mahina (26 din)</h3>
+      <div class="price">₹1,899 <small>/ mahina</small></div>
+      <ul><li>Sabse kam daam</li><li>Ek tiffin ₹73 me</li></ul>
+      <a class="btn alt" href="#order" data-plan="monthly">Yeh plan chuno</a>
+    </div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Apna tiffin order karein</h2>
+  <p>Form bharo, “WhatsApp par bhejo” dabao. Hum confirm karke aapko delivery ka samay bata denge.</p>
+  <form id="f" novalidate>
+    <label>Aapka naam<input id="name" autocomplete="name" required></label>
+    <label>Phone number<input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="10 ank ka number" required></label>
+    <label>Delivery ka pata<textarea id="addr" autocomplete="street-address" placeholder="Ghar/office, mohalla, landmark" required></textarea></label>
+    <div class="two">
+      <label>Plan
+        <select id="plan">
+          <option value="trial|90|Ek din ka trial">Ek din ka trial (₹90)</option>
+          <option value="weekly|499|Hafta, 6 din" selected>Hafta, 6 din (₹499)</option>
+          <option value="monthly|1899|Mahina, 26 din">Mahina, 26 din (₹1,899)</option>
+        </select>
+      </label>
+      <label>Khane ka time
+        <select id="slot">
+          <option value="1|Din ka khana">Din ka khana</option>
+          <option value="1|Raat ka khana">Raat ka khana</option>
+          <option value="2|Dono time">Dono time</option>
+        </select>
+      </label>
+    </div>
+    <label>Shuru hone ki tareekh<input id="date" type="date"></label>
+    <label>Koi khaas baat<textarea id="note" placeholder="Jaise: kam teekha, Jain, roti kam"></textarea></label>
+    <div class="total" id="total" aria-live="polite"></div>
+    <p id="msg" role="alert"></p>
+    <button class="btn" type="submit">WhatsApp par bhejo</button>
+  </form>
+</section>
+
+<section id="faq">
+  <h2>Aksar poochhe jaane wale sawal</h2>
+  <details><summary>Delivery kin ilaakon me hoti hai?</summary><p>Hum aas-paas ke ilaakon me delivery karte hain. Order bhejte samay apna pata likho, hum confirm karenge.</p></details>
+  <details><summary>Paisa kaise dena hota hai?</summary><p>Delivery par cash ya UPI se. Hafte aur mahine ke plan me advance bhi de sakte ho.</p></details>
+  <details><summary>Kisi din tiffin na chahiye to?</summary><p>Ek din pehle shaam tak WhatsApp par bata do, us din ka tiffin nahi banega.</p></details>
+  <details><summary>Kya khana sirf shakahari hai?</summary><p>Haan, hamara poora khana shakahari hai.</p></details>
+</section>
+</main>
+
+<footer>
+  <strong>Ghar Ka Dabba</strong><br>
+  WhatsApp: <a id="wa-link" href="#">order bhejein</a> · Samay: subah 7 se raat 9 baje<br>
+  Ghar ka saaf, taaza khana.
+</footer>
+</div>
+
+<script>
+// Apna WhatsApp number yahan likho: desh ka code + number, bina + ya space ke (jaise 919876543210)
+var WA_NUMBER = "918077160370";
+var $ = function(id){return document.getElementById(id)};
+function fmt(n){return "₹" + n.toLocaleString("en-IN")}
+function calc(){
+  var p = $("plan").value.split("|"), s = $("slot").value.split("|");
+  var total = parseInt(p[1],10) * parseInt(s[0],10);
+  $("total").textContent = "Kul daam: " + fmt(total);
+  return {plan:p[2], slot:s[1], total:total};
+}
+$("plan").addEventListener("change",calc);
+$("slot").addEventListener("change",calc);
+document.querySelectorAll("[data-plan]").forEach(function(a){
+  a.addEventListener("click",function(){
+    var key = a.getAttribute("data-plan");
+    Array.prototype.forEach.call($("plan").options,function(o,i){if(o.value.indexOf(key+"|")===0){$("plan").selectedIndex=i}});
+    calc();
+  });
+});
+$("wa-link").href = "https://wa.me/" + WA_NUMBER;
+var d = new Date(); d.setDate(d.getDate()+1);
+$("date").min = d.toISOString().slice(0,10);
+calc();
+$("f").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name = $("name").value.trim(), phone = $("phone").value.replace(/\D/g,""), addr = $("addr").value.trim();
+  if(!name){$("msg").textContent="Apna naam likho.";$("name").focus();return}
+  if(phone.length < 10){$("msg").textContent="10 ank ka sahi phone number likho.";$("phone").focus();return}
+  if(!addr){$("msg").textContent="Delivery ka pata likho.";$("addr").focus();return}
+  $("msg").textContent="";
+  var c = calc();
+  var lines = ["Namaste, mujhe tiffin order karna hai.","",
+    "Naam: "+name,"Phone: "+phone,"Pata: "+addr,
+    "Plan: "+c.plan,"Time: "+c.slot,
+    "Shuru: "+($("date").value||"jald se jald"),
+    "Kul daam: "+fmt(c.total)];
+  if($("note").value.trim()) lines.push("Khaas baat: "+$("note").value.trim());
+  window.open("https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines.join("\n")),"_blank");
+});
+</script>
+</body>
+</html>
